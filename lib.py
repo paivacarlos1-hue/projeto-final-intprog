@@ -2,14 +2,37 @@
 import csv
 import random
 
+# ================== CSV ==================
+ARQUIVO = "jogadores.csv"
+CAMPOS = ["Nome", "Vitórias", "Derrotas", "Pontos"]
+
+def salvar_jogadores(jogadores):
+    with open(ARQUIVO, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=CAMPOS)
+        writer.writeheader()
+        for jogador in jogadores:
+            writer.writerow(jogador)
+
 def carrega_jogadores():
     jogadores = []
-    with open("jogadores.csv", "r") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            jogadores.append(row)
+    try:
+        with open(ARQUIVO, "r", encoding="utf-8", newline="") as f:
+            for n, row in enumerate(csv.DictReader(f), start=1):
+                try:
+                    row["Vitórias"] = int(row["Vitórias"])
+                    row["Derrotas"] = int(row["Derrotas"])
+                    row["Pontos"] = int(row["Pontos"])
+                    jogadores.append(row)
+                except ValueError:
+                    print(f"Erro ao ler os dados da linha {n} do arquivo CSV.")
+    except FileNotFoundError:
+        pass
     return jogadores
 
+# ================== CRUD ==================
+
+
+# ================= jogo =================
 # Geração inicial das regras e do baralho
 baralho1 = []
 baralho2 = []
@@ -17,7 +40,7 @@ cartas_jogadas = []
 vez = True # PRECISA DE ALTERAÇÃO: inicialmente, a ideia é que 'True' é sua vez, e 'False' e a vez do bot. Se quiser deixar como está, "importe" vez também (lib.vez)
 
 def failsafe(t, m='Entrada inválida, tente novamente!'): # t: Termo incorreto, m: Mensagem
-    return 'f"{t}": {m}'
+    return f'"{t}": {m}'
 
 def g_numero():
     numero = random.randint(0, 13)
