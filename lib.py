@@ -166,7 +166,7 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             cartas_jogadas.append(c_jogada)
             return c_jogada
         else:
-            c_puxada = g_carta(baralho2)
+            c_puxada = g_carta(False, False, baralho2)
             print('Sem cartas! O adversário puxa uma carta.')
             vez = True
             return baralho2[-1]
