@@ -32,7 +32,7 @@ def carrega_jogadores():
 # ================== CRUD ==================
 
 
-# ================= jogo =================
+# ================= Jogo =================
 # Geração inicial das regras e do baralho
 baralho1 = []
 baralho2 = []
@@ -63,34 +63,40 @@ def add_carta(n, c, l): # n: Número, c: Cor, l: Baralho (lista)
     else:
         l.append(f'{n} {c}')
 
-def g_carta(l): # l: Baralho (lista)
-    numero = g_numero()
-    cor = g_cor()
+def g_carta(n, c, l): # n: Número, c: Cor, l: Baralho (lista)
+    numero = n or g_numero()
+    cor = c or g_cor()
     if numero == 10: # +2
         numero = '+2'
         add_carta(numero, cor, l)
     elif numero == 11: # +4
-        numero = '+4'
+        numero = '+4 (Preto)'
+        cor = 'Preto'
         add_carta(numero, cor, l)
     elif numero == 12: # Mudança de cor
-        numero = 'Carta de mudança de cor'
+        numero = 'Mudança de cor (Preto)'
         cor = 'Preto'
         add_carta(numero, cor, l)
     elif numero == 13: # Bloqueio
         numero = 'Bloqueio'
+        add_carta(numero, cor, l)
+    elif numero == 14: # Mudança de cor usada
+        numero = 'Sem número'
         add_carta(numero, cor, l)
     else:
         add_carta(numero, cor, l)
 
 def f_coringa(q, l): # q: Quantidade (2 ou 4), l: Baralho (lista)
     for i in range(q):
-        g_carta(l)
+        g_carta(False, False, l)
 
 def f_mudanca(l): # l: Baralho (lista)
     while True:
         n_cor = input('Qual a cor? ').strip().lower()
         if n_cor in ('amarelo', 'azul', 'verde', 'vermelho'):
-            return n_cor.capitalize()
+            mud_cor = n_cor.capitalize()
+            g_carta(mud_cor, 14, cartas_jogadas)
+            return
         else:
             print(failsafe(n_cor))
 
@@ -103,15 +109,16 @@ def f_bloqueio(l1): # l1: Quem usou a carta
 
 def g_baralho(l): # l: Baralho (lista)
     for i in range(7):
-        g_carta(l)
+        g_carta(False, False, l)
 
 def jogada_valida(c): # c: Carta a jogar
     if not cartas_jogadas:
-        g_carta(cartas_jogadas)
+        prima = g_carta(False, False, cartas_jogadas)
+        print(f'A primeira carta é um {prima}!')
     else:
         ultima_c = cartas_jogadas[-1]
         # Essa parte não está otimizada! 0_o
-        if (('0' in ultima_c and '0' in c) or ('1' in ultima_c and '1' in c) or ('+2' in ultima_c and '+2' in c) or ('2' in ultima_c and '2' in c) or ('3' in ultima_c and '3' in c) or ('+4' in ultima_c and '+4' in c) or ('4' in ultima_c and '4' in c) or ('5' in ultima_c and '5' in c) or ('6' in ultima_c and '6' in c) or ('7' in ultima_c and '7' in c) or ('8' in ultima_c and '8' in c) or ('9' in ultima_c and '9' in c)) or (('Vermelho' in ultima_c and 'Vermelho' in c) or ('Verde' in ultima_c and 'Verde' in c) or ('Azul' in ultima_c and 'Azul' in c) or ('Amarelo' in ultima_c and 'Amarelo' in c)) or ('Carta de mudança de cor' in c):
+        if (('0' in ultima_c and '0' in c) or ('1' in ultima_c and '1' in c) or ('+2' in ultima_c and '+2' in c) or ('2' in ultima_c and '2' in c) or ('3' in ultima_c and '3' in c) or ('+4' in ultima_c and '+4' in c) or ('4' in ultima_c and '4' in c) or ('5' in ultima_c and '5' in c) or ('6' in ultima_c and '6' in c) or ('7' in ultima_c and '7' in c) or ('8' in ultima_c and '8' in c) or ('9' in ultima_c and '9' in c)) or (('Vermelho' in ultima_c and 'Vermelho' in c) or ('Verde' in ultima_c and 'Verde' in c) or ('Azul' in ultima_c and 'Azul' in c) or ('Amarelo' in ultima_c and 'Amarelo' in c)) or ('Preto' in c):
             return True
         else:
             return False
@@ -127,7 +134,8 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
                     jogadas_validasJog.append(baralho1[i])
             if not jogadas_validasJog:
                 print('Sem cartas! Você puxa uma carta.')
-                g_carta(baralho1)
+                c_puxada = g_carta(False, False, baralho1)
+                print(f'Você obteve um {c_puxada}!')
                 vez = False
                 return baralho1[-1]
             if pos.isdigit():
@@ -158,7 +166,7 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             cartas_jogadas.append(c_jogada)
             return c_jogada
         else:
+            c_puxada = g_carta(baralho2)
             print('Sem cartas! O adversário puxa uma carta.')
-            g_carta(baralho2)
             vez = True
             return baralho2[-1]
