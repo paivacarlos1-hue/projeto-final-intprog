@@ -89,6 +89,10 @@ def g_carta(n, c, l): # n: Número, c: Cor, l: Baralho (lista)
 def f_coringa(q, l): # q: Quantidade (2 ou 4), l: Baralho (lista)
     for i in range(q):
         g_carta(False, False, l)
+    if l == baralho1:
+        print(f'Você puxa {q} cartas.')
+    else:
+        print(f'O adversário puxa {q} cartas.')
 
 def f_mudanca(l): # l: Baralho (lista)
     while True:
@@ -170,3 +174,15 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             print('Sem cartas! O adversário puxa uma carta.')
             vez = True
             return baralho2[-1]
+
+def fim_jogo():
+    rodando = True
+    while rodando:
+        if len(baralho1) < 1:
+            print('O jogo acabou! Você ganhou!')
+            rodando = False
+            return True
+        elif len(baralho2) < 1:
+            print('O jogo acabou! O adversário ganhou!')
+            rodando = False
+            return False
