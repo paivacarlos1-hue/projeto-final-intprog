@@ -1,7 +1,7 @@
 # Fluxo principal
 # Funções e variáveis necessárias
 import lib
-turno = lib.vez # True: você, False: bot
+# NÃO definir "turno = lib.vez", mas sim toda vez que for utilizar, use diretamente "lib.vez"
 b1 = lib.baralho1
 b2 = lib.baralho2
 jogo = lib.cartas_jogadas
@@ -16,6 +16,28 @@ bloqueio = lib.f_bloqueio
 mudanca = lib.f_mudanca
 j_valida = lib.jogada_valida
 jogada = lib.jogar_carta
+final = lib.fim_jogo
+efeito = lib.aplicar_efeito
+
+# ============
+# 1. Antes do laço: g_baralho(b1), g_baralho(b2) e iniciar_mesa().
+#    (jogada_valida usa cartas_jogadas[-1]; com a mesa vazia dá IndexError.)
+# 2. Use lib.vez diretamente. 'turno = lib.vez' só copia o valor e fica desatualizado.
+#    Para alterar: lib.vez = not lib.vez
+# 3. NUNCA reatribua lib.baralho1/baralho2/cartas_jogadas (ex: = []).
+#    Para reiniciar a partida, use .clear().
+# 4. Cada turno: mostrar a carta do topo (cartas_jogadas[-1]) e a mão
+#    numerada a partir do 1 (enumerate(b1, start=1)).
+# 5. jogar_carta retorna None quando o jogador/bot comprou: nesse caso NÃO chame aplicar_efeito.
+# 6. aplicar_efeito(carta, quem_jogou, quem_sofre):
+#    jogador -> (c, b1, b2); bot -> (c, b2, b1).
+# 7. Alternar a vez ANTES de aplicar_efeito, porque o bloqueio sobrescreve vez.
+# 8. fim_jogo retorna True (jogador ganhou), False (bot ganhou) ou None (continua).
+#    Use 'if resultado is not None', nunca 'if fim_jogo():', pois False também é vitória.
+#    Chame uma vez só por checagem: ele imprime a mensagem.
+# 9. Checar fim_jogo logo após a jogada, antes de aplicar o efeito
+#    (senão quem zera a mão com um +4 ainda teria que escolher a cor).
+# ============
 
 # Cria o seu baralho
 gerar_baralho(b1)
