@@ -30,6 +30,67 @@ def carrega_jogadores():
     return jogadores
 
 # ================== CRUD ==================
+def buscar_jogador(nome):
+    nome = nome.strip()
+    for j in carrega_jogadores():
+        if j["Nome"].strip().lower() == nome:
+            return j
+    return None
+
+#Criar
+def criar_jogador(nome):
+    nome = nome.strip()
+    if not nome:
+        return False
+    if buscar_jogador(nome):
+        return False
+    jogadores = carrega_jogadores() 
+    jogadores.append({"Nome": nome, "Vitórias": 0, "Derrotas": 0, "Pontos": 0})
+    salvar_jogadores(jogadores)
+    return True
+
+#Ler
+def listar_jogadores():
+    jogadores = carrega_jogadores()
+    if not jogadores:
+        print("Nenhum jogador cadastrado.")
+        return
+        print("Jogadores cadastrados:")
+        for i,j in enumerate(jogadores, start=1):
+            print(f"{i}. {j['Nome']} - Vitórias: {j['Vitórias']}, Derrotas: {j['Derrotas']}, Pontos: {j['Pontos']}")
+        return jogadores
+
+#Atualizar
+def atualizar_jogador(antigo, novo):
+    novo = novo.strip()
+    if not novo:
+        return False, "O nome não pode ser vazio."
+    if buscar_jogador(novo):
+        return False, "Já existe um jogador com este nome."
+    jogadores = carrega_jogadores()
+    for j in jogadores:
+        if j["Nome"].lower() == antigo.lower():
+            j["Nome"] = novo
+            salvar_jogadores(jogadores)
+            return True, "Nome atualizado"
+    return False, "Jogador não encontrado."
+
+#Deletar
+def deletar_jogador(nome):
+    jogadores = carrega_jogadores()
+    restantes = []
+
+    for j in jogadores:
+        if j["Nome"].lower() != nome.lower():
+            restantes.append(j)
+
+    if len(restantes) == len(jogadores):
+        return False, "Jogador não encontrado."
+
+    salvar_jogadores(restantes)
+    return True, "Jogador removido"
+
+
 
 
 # ================= Jogo =================
