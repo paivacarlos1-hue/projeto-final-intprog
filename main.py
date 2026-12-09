@@ -18,6 +18,15 @@ j_valida = lib.jogada_valida
 jogada = lib.jogar_carta
 final = lib.fim_jogo
 efeito = lib.aplicar_efeito
+iniciar = lib.iniciar_mesa
+mostrar_ultima = lib.mostrar_carta
+
+
+#função de trocar turno (do main)
+def trocar_turno():
+    lib.vez = not lib.vez
+    return lib.vez
+
 
 # ============
 # 1. Antes do laço: g_baralho(b1), g_baralho(b2) e iniciar_mesa().
@@ -46,7 +55,29 @@ gerar_baralho(b1)
 gerar_baralho(b2)
 
 # Exibição
-print('=== Seu baralho ===')
-for i in range(len(b1)):
-    print(f'- {b1[i]}')
-print('=== === ===')
+def mostrar_mao():
+    print('=== Seu baralho ===')
+    for i in range(len(b1)):
+        print(f'- {b1[i]}')
+    print('=== === ===')
+
+#iniciar mesa 
+iniciar()
+
+mostrar_mao()
+
+#Loop
+ult = mostrar_ultima()
+
+jogada(lib.vez)
+
+if jogada == None:
+    trocar_turno()
+
+
+
+
+
+    
+
+

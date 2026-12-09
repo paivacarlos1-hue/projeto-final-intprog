@@ -262,6 +262,10 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             print('Sem cartas disponíveis! O adversário puxa uma carta.')
             return None
 
+def mostrar_carta():
+    print(f'Carta jogada por último: {cartas_jogadas[-1]}')
+    return cartas_jogadas[-1]
+
 def fim_jogo():
     if len(baralho1) < 1:
         print('O jogo acabou! Você ganhou!')
