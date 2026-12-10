@@ -62,6 +62,7 @@ def mostrar_mao():
         print(f'- {b1[i]}')
     print('=== === ===')
 
+##Menu do Jogo
 def mostrar_menu():
     print('=== Menu ===')
     print("1. Jogar")
@@ -74,21 +75,33 @@ def mostrar_menu():
     if op == 2:
         adicionar_p1(input('Digite seu nome: '))
 
-
-mostrar_menu()   
+mostrar_menu()
 
 #iniciar mesa 
 iniciar()
 
-mostrar_mao()
-
-#Loop
-ult = mostrar_ultima()
-
-jogada(lib.vez)
-
-if jogada == None:
+while True:
+    vez = lib.vez
+    if vez == True:
+        mostrar_ultima()
+        mostrar_mao()
+    result_jogada = jogada(lib.vez)
+    if result_jogada == None:
+        trocar_turno()
+        continue
+    resultado = final()
+    if resultado != None:
+        break
     trocar_turno()
+    if vez == True:
+        efeito(result_jogada, b1, b2)
+    else:
+        efeito(result_jogada, b2, b1)
+
+
+
+
+
 
 
 
