@@ -297,12 +297,19 @@ def mostrar_carta():
     print(f'Carta jogada por último: {cartas_jogadas[-1]}')
     return cartas_jogadas[-1]
 
+def zerar_jogo(): # l: Baralho (lista)
+    baralho1.clear()
+    baralho2.clear()
+    cartas_jogadas.clear()
+
 def fim_jogo():
     if len(baralho1) < 1:
         print('O jogo acabou! Você ganhou!')
+        zerar_jogo()
         return True
     elif len(baralho2) < 1:
         print('O jogo acabou! O adversário ganhou!')
+        zerar_jogo()
         return False
     else:
         return None
