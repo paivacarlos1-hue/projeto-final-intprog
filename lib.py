@@ -294,8 +294,12 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             cartas_jogadas.append(c_jogada)
             return c_jogada
         else:
-            g_carta(None, None, baralho2)
-            print('Sem cartas disponíveis! O adversário puxa uma carta.')
+            print('O adversário não tem cartas disponíveis! Ele puxa uma carta.')
+            c_puxada = g_carta(None, None, baralho2)
+            if jogada_valida(c_puxada):
+                print(f'O adversário obteve um {c_puxada} e jogou a carta.')
+                cartas_jogadas.append(baralho2.pop())
+                return c_puxada
             return None
 
 def mostrar_carta():
