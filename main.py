@@ -1,112 +1,99 @@
 # Fluxo principal
 # Funções e variáveis necessárias
 import lib
-# NÃO definir "turno = lib.vez", mas sim toda vez que for utilizar, use diretamente "lib.vez"
-b1 = lib.baralho1
-b2 = lib.baralho2
-jogo = lib.cartas_jogadas
-gerar_baralho = lib.g_baralho
-fsafe = lib.failsafe
-gerar_numero = lib.g_numero
-gerar_cor = lib.g_cor
-gerar_carta = lib.g_carta
-adicionar_carta = lib.add_carta
-coringa = lib.f_coringa
-bloqueio = lib.f_bloqueio
-mudanca = lib.f_mudanca
-j_valida = lib.jogada_valida
-jogada = lib.jogar_carta
-final = lib.fim_jogo
-efeito = lib.aplicar_efeito
-iniciar = lib.iniciar_mesa
-mostrar_ultima = lib.mostrar_carta
-adicionar_p1 = lib.criar_jogador
+import os
 
+os.system('')
+RESET = '\033[0m'
+CORES = {
+    'Azul': '\033[94m',
+    'Verde': '\033[92m',
+    'Vermelho': '\033[91m',
+    'Amarelo': '\033[93m',
+    'Preto': '\033[95m', 
+}
 
-#função de trocar turno (do main)
+def colorir(carta):
+    for nome, codigo in CORES.itens:
+        if nome in carta:
+            return f'{codigo} {carta} {RESET}'
+    return carta
+
 def trocar_turno():
     lib.vez = not lib.vez
     return lib.vez
 
-
-# ============
-# 1. Antes do laço: g_baralho(b1), g_baralho(b2) e iniciar_mesa().
-#    (jogada_valida usa cartas_jogadas[-1]; com a mesa vazia dá IndexError.)
-# 2. Use lib.vez diretamente. 'turno = lib.vez' só copia o valor e fica desatualizado.
-#    Para alterar: lib.vez = not lib.vez
-# 3. NUNCA reatribua lib.baralho1/baralho2/cartas_jogadas (ex: = []).
-#    Para reiniciar a partida, use .clear().
-# 4. Cada turno: mostrar a carta do topo (cartas_jogadas[-1]) e a mão
-#    numerada a partir do 1 (enumerate(b1, start=1)).
-# 5. jogar_carta retorna None quando o jogador/bot comprou: nesse caso NÃO chame aplicar_efeito.
-# 6. aplicar_efeito(carta, quem_jogou, quem_sofre):
-#    jogador -> (c, b1, b2); bot -> (c, b2, b1).
-# 7. Alternar a vez ANTES de aplicar_efeito, porque o bloqueio sobrescreve vez.
-# 8. fim_jogo retorna True (jogador ganhou), False (bot ganhou) ou None (continua).
-#    Use 'if resultado is not None', nunca 'if fim_jogo():', pois False também é vitória.
-#    Chame uma vez só por checagem: ele imprime a mensagem.
-# 9. Checar fim_jogo logo após a jogada, antes de aplicar o efeito
-#    (senão quem zera a mão com um +4 ainda teria que escolher a cor).
-# ============
-
-# Cria o seu baralho
-gerar_baralho(b1)
-
-# Cria o baralho do bot
-gerar_baralho(b2)
-
-# Exibição
 def mostrar_mao():
     print('=== Seu baralho ===')
     for i, carta in enumerate(b1, start=1):
         print(f'{i} - {carta}')
     print('=== === ===')
 
+
+def jogar_partida():
+    nome = input('Digite o nome do jogador: ').strip()
+    if not lib.buscar_jogador(nome):
+        return f'Jogador não encontrado.'
+    lib.zerar_jogo()
+    lib.vez = True
+    lib.g_baralho(lib.baralho1)
+    lib.g_baralho(lib.baralho2)
+    lib.iniciar_mesa()
+    while True:
+        vez = lib.vez
+        if vez:
+            print(f'\n O adversário tem {len(lib.baralho2)} carta (S)')
+            print(f'Carta jogada por último: {colorir(lib.cartas_jogadas[-1])}')
+            mostrar_mao()
+        carta = lib.jogar_carta(vez)
+        if carta is None:
+            trocar_turno()
+            continue
+        result = lib.fim_jogo()
+        if result is not None:
+            break
+        trocar_turno()
+        if vez:
+            lib.aplicar_efeito(carta, lib.baralho1, lib.baralho2)
+        else:
+            lib.aplicar_efeito(carta, lib.baralho2, lib.baralho1)
+    if resultado:
+        _, msg = lib.registrar_vitoria(nome)
+    else:
+        _, msg = lib.registrar_derrota(nome)
+    print(msg)
+
+
+# Exibição
 ##Menu do Jogo
 def mostrar_menu():
     print('=== Menu ===')
-    print("1. Jogar")
-    print("2. Cadastrar Jogador")
+    print('1. Jogar')
+    print('2. Cadastrar Jogador')
     print('3. Mostrar Lista de Jogadores')
     print('4. Atualizar Jogador')
     print('5. Deletar Jogador')
     print('0. Sair')
-    op = int(input('Selecione uma opção: '))
-    if op == 2:
-        adicionar_p1(input('Digite seu nome: '))
-
-mostrar_menu()
-
-#iniciar mesa 
-iniciar()
-
-while True:
-    vez = lib.vez
-    if vez == True:
-        mostrar_ultima()
-        mostrar_mao()
-    result_jogada = jogada(lib.vez)
-    if result_jogada == None:
-        trocar_turno()
-        continue
-    resultado = final()
-    if resultado != None:
+    op = input('Selecione uma opção: ')
+    if op == '1':
+        jogar_partida()
+    elif op == '2':
+        _, msg = lib.criar_jogador(input('Digite seu nome: '))
+        print(msg)
+    elif op == '3':
+        lib.listar_jogadores()
+    elif op == '4':
+        antigo = input('Nome atual: ').strip()
+        novo = input('Novo nome: ')
+        _, msg = lib.atualizar_jogador(antigo, novo)
+        print(msg)
+    elif op == '5':
+        _, msg = lib.deletar_jogador(input('Nome a remover: ')).strip()
+        print(msg)
+    elif op == '0':
+        print('Até mais!')
         break
-    trocar_turno()
-    if vez == True:
-        efeito(result_jogada, b1, b2)
     else:
-        efeito(result_jogada, b2, b1)
-
-
-
-
-
-
-
-
-
-
-    
-
-
+        print(lib.fail_safe(op))
+if __name__ == '__main__':
+    mostrar_menu()
