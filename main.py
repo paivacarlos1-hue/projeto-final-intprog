@@ -3,6 +3,7 @@
 import lib
 import os
 
+#==========Cores==========
 os.system('')
 RESET = '\033[0m'
 CORES = {
@@ -14,26 +15,28 @@ CORES = {
 }
 
 def colorir(carta):
-    for nome, codigo in CORES.itens:
+    for nome, codigo in CORES.items():
         if nome in carta:
             return f'{codigo} {carta} {RESET}'
     return carta
 
+#==========Funções==========
 def trocar_turno():
     lib.vez = not lib.vez
     return lib.vez
 
 def mostrar_mao():
     print('=== Seu baralho ===')
-    for i, carta in enumerate(b1, start=1):
-        print(f'{i} - {carta}')
+    for i, carta in enumerate(lib.baralho1, start=1):
+        print(f'{i} - {colorir(carta)}')
     print('=== === ===')
 
 
 def jogar_partida():
     nome = input('Digite o nome do jogador: ').strip()
     if not lib.buscar_jogador(nome):
-        return f'Jogador não encontrado.'
+        print('Jogador não encontrado')
+        return
     lib.zerar_jogo()
     lib.vez = True
     lib.g_baralho(lib.baralho1)
@@ -49,8 +52,8 @@ def jogar_partida():
         if carta is None:
             trocar_turno()
             continue
-        result = lib.fim_jogo()
-        if result is not None:
+        resultado = lib.fim_jogo()
+        if resultado is not None:
             break
         trocar_turno()
         if vez:
@@ -65,35 +68,35 @@ def jogar_partida():
 
 
 # Exibição
-##Menu do Jogo
 def mostrar_menu():
-    print('=== Menu ===')
-    print('1. Jogar')
-    print('2. Cadastrar Jogador')
-    print('3. Mostrar Lista de Jogadores')
-    print('4. Atualizar Jogador')
-    print('5. Deletar Jogador')
-    print('0. Sair')
-    op = input('Selecione uma opção: ')
-    if op == '1':
+    while True:
+       print('=== Menu ===')
+       print('1. Jogar')
+       print('2. Cadastrar Jogador')
+       print('3. Mostrar Lista de Jogadores')
+       print('4. Atualizar Jogador')
+       print('5. Deletar Jogador')
+       print('0. Sair')
+       op = input('Selecione uma opção: ')
+       if op == '1':
         jogar_partida()
-    elif op == '2':
+       elif op == '2':
         _, msg = lib.criar_jogador(input('Digite seu nome: '))
         print(msg)
-    elif op == '3':
+       elif op == '3':
         lib.listar_jogadores()
-    elif op == '4':
+       elif op == '4':
         antigo = input('Nome atual: ').strip()
         novo = input('Novo nome: ')
         _, msg = lib.atualizar_jogador(antigo, novo)
         print(msg)
-    elif op == '5':
-        _, msg = lib.deletar_jogador(input('Nome a remover: ')).strip()
+       elif op == '5':
+        _, msg = lib.deletar_jogador(input('Nome a remover: ').strip())
         print(msg)
-    elif op == '0':
+       elif op == '0':
         print('Até mais!')
         break
-    else:
-        print(lib.fail_safe(op))
+       else:
+        print(lib.failsafe(op))
 if __name__ == '__main__':
-    mostrar_menu()
+       mostrar_menu()
