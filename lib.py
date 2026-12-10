@@ -257,8 +257,13 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
                 print('Sem cartas disponíveis! Você puxa uma carta.')
                 c_puxada = g_carta(None, None, baralho1)
                 print(f'Você obteve um {c_puxada}!')
+                if jogada_valida(c_puxada):
+                    resposta = input('Jogar esta carta? ').strip().lower()
+                    if resposta in ('s', 'sim', 'y', 'yes'):
+                        cartas_jogadas.append(baralho1.pop())
+                        return c_puxada
                 return None
-            pos = input('Qual carta deseja jogar? (Por ordem numérica; ex: primeira carta, número 1, sem começar pelo 0)').strip()
+            pos = input('Qual carta deseja jogar? (Por ordem numérica; ex: primeira carta, número 1, sem começar pelo 0): ').strip()
             entrada = pos
             if pos.isdigit():
                 pos = int(pos) - 1
