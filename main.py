@@ -58,8 +58,8 @@ gerar_baralho(b2)
 # Exibição
 def mostrar_mao():
     print('=== Seu baralho ===')
-    for i in range(len(b1)):
-        print(f'- {b1[i]}')
+    for i, carta in enumerate(b1, start=1):
+        print(f'{i} - {carta}')
     print('=== === ===')
 
 ##Menu do Jogo
