@@ -20,6 +20,7 @@ final = lib.fim_jogo
 efeito = lib.aplicar_efeito
 iniciar = lib.iniciar_mesa
 mostrar_ultima = lib.mostrar_carta
+adicionar_p1 = lib.criar_jogador
 
 
 #função de trocar turno (do main)
@@ -60,6 +61,21 @@ def mostrar_mao():
     for i in range(len(b1)):
         print(f'- {b1[i]}')
     print('=== === ===')
+
+def mostrar_menu():
+    print('=== Menu ===')
+    print("1. Jogar")
+    print("2. Cadastrar Jogador")
+    print('3. Mostrar Lista de Jogadores')
+    print('4. Atualizar Jogador')
+    print('5. Deletar Jogador')
+    print('0. Sair')
+    op = int(input('Selecione uma opção: '))
+    if op == 2:
+        adicionar_p1(input('Digite seu nome: '))
+
+
+mostrar_menu()   
 
 #iniciar mesa 
 iniciar()
