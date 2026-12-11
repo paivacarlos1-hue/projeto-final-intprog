@@ -2,6 +2,8 @@
 # Funções e variáveis necessárias
 import lib
 import os
+audio = lib.tocar_som
+wait = lib.esperar
 
 #==========Cores==========
 os.system('')
