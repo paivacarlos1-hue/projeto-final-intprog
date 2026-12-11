@@ -1,0 +1,14 @@
+**Diário de IA: Projeto UNO - Jabis Thales**
+
+Usei o Claude para revisar meu `lib.py` e os primeiros trechos do `main.py`. Inicialmente, pedi que apenas apontasse os erros, sem corrigi-los. Ele identificou problemas como funções sem `return`, uso incorreto de `or`, argumentos trocados, falta de `global vez`, erros na remoção de cartas pelo bot, laços infinitos e comparações inadequadas. Também apontou que o `main.py` ainda não possuía um laço de jogo.
+
+Depois, pedi explicações sobre a lógica dos erros e aprendi conceitos como variáveis locais e globais, o funcionamento do `return`, a diferença entre `==` e `is`, o comportamento do valor 0 em Python e o uso de índices em listas. Com essas explicações, corrigi o código por conta própria e enviei novas versões, até resolver os problemas restantes. Também discutimos regras do UNO para dois jogadores e alternativas ao uso de `split`, como `startswith` e tuplas.
+
+Durante o processo, a IA apresentou pequenos trechos de código e sugestões para o `main.py`, mas procurei entender as mudanças antes de aplicá-las. A reescrita de `jogada_valida`, por exemplo, foi feita por mim após aprender o conceito de `startswith`. Já as funções `mostrar_carta` e `zerar_jogo` foram desenvolvidas sem auxílio da IA. A opção de jogar a carta recém-comprada foi uma sugestão do Claude que adicionei após entender seu funcionamento.
+
+**Diário de IA: Projeto UNO - Thiago Basílio**
+
+Erro sobre while True, Revisando conceitos de laço e comentários de cada passo que deveria fazer. 
+
+-- O que eu aprendo:
+No jogo do uno, escrevi um código chamado while True, exibindo que era a vez de um jogador, mas não saia do loop e me perguntava como poderia parar esse laço, então aprendi funções novas, como break em funções normais, em que a condição for True e em casos de não parar e não sair do loop. Esse aprendizado foi muito importante porque exploro mais a sintaxe dos loops além do padrão.
