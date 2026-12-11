@@ -1,6 +1,8 @@
 # Imports
 import csv
 import random
+import winsound
+import time
 
 # ================== CSV ==================
 ARQUIVO = "jogadores.csv"
@@ -38,7 +40,7 @@ def buscar_jogador(nome):
             return j
     return None
 
-#Vitórias 
+# Vitórias 
 def registrar_vitoria(nome):
     jogador = buscar_jogador(nome)
     if jogador:
@@ -53,8 +55,7 @@ def registrar_vitoria(nome):
         return True, "Vitória registrada."
     return False, "Jogador não encontrado."
 
-#Derrotas
-
+# Derrotas
 def registrar_derrota(nome):
     jogador = buscar_jogador(nome)
     if jogador:
@@ -68,7 +69,7 @@ def registrar_derrota(nome):
         return True, "Derrota registrada."
     return False, "Jogador não encontrado."
 
-#Criar
+# Criar
 def criar_jogador(nome):
     nome = nome.strip()
     if not nome:
@@ -80,7 +81,7 @@ def criar_jogador(nome):
     salvar_jogadores(jogadores)
     return True, "Jogador criado."
 
-#Ler
+# Ler
 def listar_jogadores():
     jogadores = carrega_jogadores()
     if not jogadores:
@@ -91,7 +92,7 @@ def listar_jogadores():
         print(f"{i}. {j['Nome']} - Vitórias: {j['Vitórias']}, Derrotas: {j['Derrotas']}, Pontos: {j['Pontos']}")
     return jogadores
 
-#Atualizar
+# Atualizar
 def atualizar_jogador(antigo, novo):
     novo = novo.strip()
     if not novo:
@@ -106,7 +107,7 @@ def atualizar_jogador(antigo, novo):
             return True, "Nome atualizado"
     return False, "Jogador não encontrado."
 
-#Deletar
+# Deletar
 def deletar_jogador(nome):
     jogadores = carrega_jogadores()
     restantes = []
@@ -120,7 +121,6 @@ def deletar_jogador(nome):
 
     salvar_jogadores(restantes)
     return True, "Jogador removido"
-
 
 
 
@@ -322,3 +322,15 @@ def fim_jogo():
         return False
     else:
         return None
+        
+def tocar_som(nome, loop=False, op='tocar'): # op: O que vai fazer, nome: Nome da música/som, loop: Se vai loopar (False/True)
+    if op.strip().lower() in ('t', 'tocar'):
+        if loop:
+            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
+        else:
+            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC)
+    else:
+        winsound.PlaySound(None, 0)
+
+def esperar(t): # t: Tempo
+    time.sleep(t)
