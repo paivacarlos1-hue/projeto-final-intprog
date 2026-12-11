@@ -129,10 +129,22 @@ def deletar_jogador(nome):
 baralho1 = []
 baralho2 = []
 cartas_jogadas = []
-vez = True # PRECISA DE ALTERAÇÃO: inicialmente, a ideia é que 'True' é sua vez, e 'False' e a vez do bot. Se quiser deixar como está, "importe" vez também (lib.vez)
+vez = True # 'True' é sua vez, e 'False' e a vez do bot
 
 def failsafe(t, m='Entrada inválida, tente novamente!'): # t: Termo incorreto, m: Mensagem
-    return f'"{t}": {m}'
+    return f'(!): "{t}" - {m}'
+
+def tocar_som(nome, loop=False, op='tocar'): # nome: Nome da música/som, loop: Se vai loopar (False/True), op: O que vai fazer, 
+    if op.strip().lower() in ('t', 'tocar'):
+        if loop:
+            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
+        else:
+            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC)
+    else:
+        winsound.PlaySound(None, 0)
+
+def esperar(t): # t: Tempo
+    time.sleep(t)
 
 def g_numero():
     numero = random.randint(0, 13)
@@ -182,7 +194,8 @@ def g_carta(n, c, l): # n: Número, c: Cor, l: Baralho (lista)
 def f_mudanca(j): # j: Jogador (se é jogador ou bot)
     if j:
         while True:
-            n_cor = input('Qual a cor? ').strip().lower()
+            esperar(1.5)
+            n_cor = input('> Qual a cor? ').strip().lower()
             if n_cor in ('amarelo', 'azul', 'verde', 'vermelho'):
                 mud_cor = n_cor.capitalize()
                 c_mudada = g_carta(14, mud_cor, cartas_jogadas)
@@ -198,9 +211,11 @@ def f_coringa(q, l): # q: Quantidade (2 ou 4), l: Baralho (lista)
     for i in range(q):
         g_carta(None, None, l)
     if l is baralho1:
-        print(f'Você puxa {q} cartas.')
+        esperar(1.5)
+        print(f'> Você puxa {q} cartas.')
     else:
-        print(f'O adversário puxa {q} cartas.')
+        esperar(1.5)
+        print(f'> O adversário puxa {q} cartas.')
 
 def f_bloqueio(l): # l: Quem usou a carta
     global vez
@@ -254,23 +269,27 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
                 if jogada_valida(baralho1[i]):
                     jogadas_validasJog.append(baralho1[i])
             if not jogadas_validasJog:
-                print('Sem cartas disponíveis! Você puxa uma carta.')
+                esperar(1.5)
+                print('> Sem cartas disponíveis! Você puxa uma carta.')
                 c_puxada = g_carta(None, None, baralho1)
-                print(f'Você obteve um {c_puxada}!')
+                esperar(1.5)
+                print(f'> Você obteve um {c_puxada}!')
                 if jogada_valida(c_puxada):
-                    resposta = input('Jogar esta carta? ').strip().lower()
+                    esperar(1.5)
+                    resposta = input('> Jogar esta carta? ').strip().lower()
                     if resposta in ('s', 'sim', 'y', 'yes'):
                         cartas_jogadas.append(baralho1.pop())
                         return c_puxada
                 return None
-            pos = input('Qual carta deseja jogar? (Por ordem numérica; ex: primeira carta, número 1, sem começar pelo 0): ').strip()
+            pos = input('> Por ordem numérica, qual carta deseja jogar? ').strip()
             entrada = pos
             if pos.isdigit():
                 pos = int(pos) - 1
                 if 0 <= pos < len(baralho1):
                     c_ajogar = baralho1[pos]
                     if c_ajogar in jogadas_validasJog:
-                        print('Você joga uma carta.')
+                        esperar(1.5)
+                        print('> Você joga uma carta.')
                         c_jogada = baralho1.pop(pos)
                         cartas_jogadas.append(c_jogada)
                         return c_jogada
@@ -287,23 +306,26 @@ def jogar_carta(j): # j: Se é jogador (True para você, False para bot)
             if jogada_valida(baralho2[i]):
                 jogadas_validasBot.append(baralho2[i])
         if jogadas_validasBot:
-            print('O adversário joga uma carta.')
+            esperar(1.5)
+            print('> O adversário joga uma carta.')
             c_escolhida = random.randint(0, len(jogadas_validasBot)-1)
             c_jogada = jogadas_validasBot[c_escolhida]
             baralho2.remove(c_jogada)
             cartas_jogadas.append(c_jogada)
             return c_jogada
         else:
-            print('O adversário não tem cartas disponíveis! Ele puxa uma carta.')
+            esperar(1.5)
+            print('> O adversário não tem cartas disponíveis! Ele puxa uma carta.')
             c_puxada = g_carta(None, None, baralho2)
             if jogada_valida(c_puxada):
-                print(f'O adversário obteve um {c_puxada} e jogou a carta.')
+                esperar(1.5)
+                print(f'> O adversário obteve um {c_puxada} e jogou a carta.')
                 cartas_jogadas.append(baralho2.pop())
                 return c_puxada
             return None
 
 def mostrar_carta():
-    print(f'Carta jogada por último: {cartas_jogadas[-1]}')
+    print(f'> Carta jogada por último: {cartas_jogadas[-1]}')
     return cartas_jogadas[-1]
 
 def zerar_jogo(): # l: Baralho (lista)
@@ -313,24 +335,13 @@ def zerar_jogo(): # l: Baralho (lista)
 
 def fim_jogo():
     if len(baralho1) < 1:
-        print('O jogo acabou! Você ganhou!')
+        print('(!): O jogo acabou! Você ganhou! Parabéns!')
         zerar_jogo()
         return True
     elif len(baralho2) < 1:
-        print('O jogo acabou! O adversário ganhou!')
+        print('(!): O jogo acabou! O adversário ganhou!')
         zerar_jogo()
         return False
     else:
         return None
-        
-def tocar_som(nome, loop=False, op='tocar'): # op: O que vai fazer, nome: Nome da música/som, loop: Se vai loopar (False/True)
-    if op.strip().lower() in ('t', 'tocar'):
-        if loop:
-            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
-        else:
-            winsound.PlaySound(nome, winsound.SND_FILENAME | winsound.SND_ASYNC)
-    else:
-        winsound.PlaySound(None, 0)
 
-def esperar(t): # t: Tempo
-    time.sleep(t)

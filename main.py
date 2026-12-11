@@ -3,7 +3,7 @@
 import lib
 import os
 audio = lib.tocar_som
-wait = lib.esperar
+espera = lib.esperar
 
 #==========Cores==========
 os.system('')
@@ -28,16 +28,19 @@ def trocar_turno():
     return lib.vez
 
 def mostrar_mao():
+    espera(3)
     print('=== Seu baralho ===')
     for i, carta in enumerate(lib.baralho1, start=1):
         print(f'{i} - {colorir(carta)}')
-    print('=== === ===')
+    print('===========')
 
 
 def jogar_partida():
-    nome = input('Digite o nome do jogador: ').strip()
+    espera(1.5)
+    nome = input('> Digite o nome do jogador: ').strip()
     if not lib.buscar_jogador(nome):
-        print('Jogador não encontrado')
+        espera(1.5)
+        print('(!): Jogador não encontrado! Tente cadastrar o jogador!')
         return
     lib.zerar_jogo()
     lib.vez = True
@@ -47,8 +50,10 @@ def jogar_partida():
     while True:
         vez = lib.vez
         if vez:
-            print(f'\n O adversário tem {len(lib.baralho2)} carta (S)')
-            print(f'Carta jogada por último: {colorir(lib.cartas_jogadas[-1])}')
+            espera(1.5)
+            print(f'> O adversário tem {len(lib.baralho2)} carta(s).')
+            espera(1.5)
+            print(f'> Carta jogada por último: {colorir(lib.cartas_jogadas[-1])}')
             mostrar_mao()
         carta = lib.jogar_carta(vez)
         if carta is None:
@@ -72,6 +77,7 @@ def jogar_partida():
 # Exibição
 def mostrar_menu():
     while True:
+       esperar(3)
        print('=== Menu ===')
        print('1. Jogar')
        print('2. Cadastrar Jogador')
@@ -79,24 +85,24 @@ def mostrar_menu():
        print('4. Atualizar Jogador')
        print('5. Deletar Jogador')
        print('0. Sair')
-       op = input('Selecione uma opção: ')
+       op = input('> Selecione uma opção: ')
        if op == '1':
         jogar_partida()
        elif op == '2':
-        _, msg = lib.criar_jogador(input('Digite seu nome: '))
+        _, msg = lib.criar_jogador(input('> Digite seu nome: '))
         print(msg)
        elif op == '3':
         lib.listar_jogadores()
        elif op == '4':
-        antigo = input('Nome atual: ').strip()
-        novo = input('Novo nome: ')
+        antigo = input('> Nome atual: ').strip()
+        novo = input('> Novo nome: ')
         _, msg = lib.atualizar_jogador(antigo, novo)
         print(msg)
        elif op == '5':
-        _, msg = lib.deletar_jogador(input('Nome a remover: ').strip())
+        _, msg = lib.deletar_jogador(input('> Nome a remover: ').strip())
         print(msg)
        elif op == '0':
-        print('Até mais!')
+        print('> Obrigado! Até mais!')
         break
        else:
         print(lib.failsafe(op))
