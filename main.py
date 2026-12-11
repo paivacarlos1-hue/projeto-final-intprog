@@ -47,6 +47,7 @@ def jogar_partida():
     lib.g_baralho(lib.baralho1)
     lib.g_baralho(lib.baralho2)
     lib.iniciar_mesa()
+    audio('sons/clockfight.wav', True, 'tocar')
     while True:
         vez = lib.vez
         if vez:
@@ -68,8 +69,12 @@ def jogar_partida():
         else:
             lib.aplicar_efeito(carta, lib.baralho2, lib.baralho1)
     if resultado:
+        audio('sons/clockfight.wav', False, 'parar')
+        audio('sons/vitoria.wav', False, 'tocar')
         _, msg = lib.registrar_vitoria(nome)
     else:
+        audio('sons/clockfight.wav', False, 'parar')
+        audio('sons/derrota.wav', False, 'tocar')
         _, msg = lib.registrar_derrota(nome)
     print(msg)
 
@@ -77,7 +82,7 @@ def jogar_partida():
 # Exibição
 def mostrar_menu():
     while True:
-       esperar(3)
+       espera(3)
        print('=== Menu ===')
        print('1. Jogar')
        print('2. Cadastrar Jogador')
