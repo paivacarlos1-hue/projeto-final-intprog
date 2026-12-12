@@ -6,6 +6,8 @@ Depois, pedi explicações sobre a lógica dos erros e aprendi conceitos como va
 
 Durante o processo, a IA apresentou pequenos trechos de código e sugestões para o `main.py`, mas procurei entender as mudanças antes de aplicá-las. A reescrita de `jogada_valida`, por exemplo, foi feita por mim após aprender o conceito de `startswith`. Já as funções `mostrar_carta` e `zerar_jogo` foram desenvolvidas sem auxílio da IA. A opção de jogar a carta recém-comprada foi uma sugestão do Claude que adicionei após entender seu funcionamento.
 
+Para COMPREENDER o winsound, eu pesquisei as flags e os requisitos necessários para carregar o áudio (como ser wav 16 bits).
+
 **Diário de IA: Projeto UNO - Thiago Basílio**
 
 Erro sobre while True, Revisando conceitos de laço e comentários de cada passo que deveria fazer. 
