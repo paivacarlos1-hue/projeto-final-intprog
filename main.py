@@ -83,13 +83,16 @@ def jogar_partida():
 def mostrar_menu():
     while True:
        espera(3)
-       print('=== Menu ===')
+       print('\n' + '='*20)
+       print('     Menu')
+       print('='*20)
        print('1. Jogar')
        print('2. Cadastrar Jogador')
        print('3. Mostrar Lista de Jogadores')
        print('4. Atualizar Jogador')
        print('5. Deletar Jogador')
        print('0. Sair')
+       print('='*20)
        op = input('> Selecione uma opção: ')
        if op == '1':
         jogar_partida()
